@@ -1,75 +1,75 @@
-# React + TypeScript + Vite
+# Gestor de postulaciones · Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Interfaz en React 19 + TypeScript + Vite para el backend NestJS de
+`SistemaDeGestionDeVacantesAplicadas`.
 
-Currently, two official plugins are available:
+Permite registrar vacantes, verlas en tarjetas, filtrarlas por estado, área y
+tipo, buscar por texto, marcar si ya respondieron, editar con PATCH y eliminar.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Requisitos
 
-## React Compiler
+- Node.js 22.12 o superior
+- El backend corriendo (ver `../backend/README.md`)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Puesta en marcha
 
-## Expanding the ESLint configuration
+En una terminal, levanta la API:
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+cd ../backend
+npm install
+npm run start:dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+En otra terminal, levanta el frontend:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+npm install
+npm run dev
+```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Abre `http://localhost:5173`. El backend escucha en `http://localhost:3000` y ya
+tiene CORS habilitado.
+
+Si la API corre en otro puerto, copia `.env.example` a `.env` y ajusta
+`VITE_API_URL`:
+
+```bash
+cp .env.example .env
+```
+
+## Scripts
+
+| Comando | Qué hace |
+| --- | --- |
+| `npm run dev` | Servidor de desarrollo con recarga en caliente |
+| `npm run build` | Chequeo de tipos y build de producción en `dist/` |
+| `npm run preview` | Sirve el build de producción localmente |
+| `npm run lint` | ESLint |
+
+## Estructura
 
 ```
+src/
+├── api/vacantes.ts          # cliente HTTP y manejo de errores
+├── components/              # UI: tarjetas, filtros, modales, avisos
+├── constants/vacantes.ts    # etiquetas de tipo y área
+├── hooks/useVacantes.ts     # estado y CRUD contra la API
+├── lib/format.ts            # fechas, URLs y orden
+├── types/vacante.ts         # contratos que devuelve la API
+├── App.tsx
+├── App.css
+└── index.css                # variables de diseño y estilos base
+```
+
+## API utilizada
+
+| Método | Ruta | Uso |
+| --- | --- | --- |
+| `GET` | `/vacantes` | Listado |
+| `POST` | `/vacantes` | Crear |
+| `PATCH` | `/vacantes/:id` | Actualizar campos |
+| `DELETE` | `/vacantes/:id` | Eliminar |
+
+Los `tipoVacante` y `area` son numéricos: `1/2/3` para remoto, híbrido y
+presencial; `1/2/3/4` para frontend, backend, fullstack y móvil.
