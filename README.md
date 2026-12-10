@@ -12,7 +12,17 @@ te postulaste: guarda cada vacante, su enlace y si la empresa ya respondió.
 - Node.js 22.12 o superior
 - npm
 
-## Cómo ejecutar en local
+## Inicio rápido en Windows (doble clic)
+
+Haz doble clic en **`iniciar-app.bat`**. El script:
+
+1. Instala las dependencias si faltan.
+2. Abre el backend y el frontend, cada uno en su propia ventana.
+3. Espera a que la interfaz esté lista y abre `http://localhost:5173` en el navegador.
+
+Para apagar ambos servidores, haz doble clic en **`detener-app.bat`**.
+
+## Cómo ejecutar en local (manual)
 
 Instala y levanta la API en una terminal:
 
